@@ -1,0 +1,22 @@
+# systemd — lancer le build standalone au démarrage de la VM (sans Docker).
+# 1) Adapter User et WorkingDirectory (dossier .next/standalone déployé).
+# 2) cp deploy/wecaps.service /etc/systemd/system/wecaps.service
+# 3) systemctl daemon-reload && systemctl enable --now wecaps
+# 4) Logs :  journalctl -u wecaps -f
+[Unit]
+Description=WeCap's (Next.js standalone)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/wecaps
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=0.0.0.0
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

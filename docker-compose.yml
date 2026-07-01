@@ -1,0 +1,15 @@
+# WeCap's — lancement en un commande : docker compose up -d --build
+# Le site écoute sur le port 3000 de la VM. Mets un reverse-proxy (Nginx,
+# Traefik, Caddy) devant pour le domaine + HTTPS.
+services:
+  web:
+    build: .
+    image: wecaps
+    container_name: wecaps
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0

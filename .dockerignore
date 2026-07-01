@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.assets-higgs
+.claude
+npm-debug.log*
+*.tar.gz
+.DS_Store
+README.md
+DEPLOY.md
